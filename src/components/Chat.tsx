@@ -45,7 +45,7 @@ export default function Chat() {
           </p>
         )}
         {messages.map((message) => (
-          <div className="chat-message" key={message.id}>
+          <div className="chat-message" data-role={message.role} key={message.id}>
             <p className="eyebrow">
               {message.role === "user" ? "You" : "Assistant"}
             </p>
@@ -55,7 +55,7 @@ export default function Chat() {
                 isLoading={message.isStreaming}
               />
             )}
-            <div className="prose prose-invert prose-sm max-w-none break-words">
+            <div className="prose prose-sm max-w-none break-words">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{

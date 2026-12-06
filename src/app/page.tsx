@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   capabilities,
@@ -6,7 +7,6 @@ import {
   profile,
 } from "@/data/portfolio";
 import ProjectList from "@/components/portfolio/ProjectList";
-import SystemDrawing from "@/components/portfolio/SystemDrawing";
 
 export default function Home() {
   return (
@@ -14,7 +14,10 @@ export default function Home() {
       <div className="shell">
         <section className="hero">
           <div className="hero-copy">
-            <p className="hero-role">{profile.role}</p>
+            <p className="eyebrow">
+              <span className="signal-square" aria-hidden="true" />
+              {profile.role}
+            </p>
             <h1>
               From model
               <br />
@@ -38,23 +41,23 @@ export default function Home() {
                 GitHub ↗
               </a>
             </div>
-            <p className="hero-location">
-              {profile.location} <span>·</span> Python / TypeScript / AI systems
-            </p>
+            <p className="hero-location">{profile.location}</p>
           </div>
-          <SystemDrawing />
+          <div className="hero-portrait-card">
+            <Image
+              src="/img/Stylised Cutout Portrait of a Bearded Man.png"
+              alt="Portrait of Lalu Kumar"
+              width={460}
+              height={520}
+              priority
+              className="hero-portrait-img"
+            />
+          </div>
         </section>
-        <div className="index-strip">
-          <span>Applied AI Systems Lab</span>
-          <span>Ideas → implementation → inspection</span>
-          <a href="#work" aria-label="Scroll to selected work">
-            Scroll to explore ↓
-          </a>
-        </div>
         <section className="section open-source-section" id="open-source">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">01 / Upstream contributions</p>
+              <p className="eyebrow">Open Source</p>
               <h2>
                 Fixes that reached <em>other systems.</em>
               </h2>
@@ -88,7 +91,7 @@ export default function Home() {
         <section className="section" id="work">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">02 / Selected engineering work</p>
+              <p className="eyebrow">Selected Work</p>
               <h2>
                 Built to be <em>looked into.</em>
               </h2>
@@ -99,14 +102,14 @@ export default function Home() {
               and the decisions in between.
             </p>
           </div>
-          <ProjectList />
+          <ProjectList compact limit={4} />
           <Link href="/projects" className="text-link section-more">
-            All project notes ↗
+            View all 8 projects ↗
           </Link>
         </section>
         <section className="lab-feature landing-evidence-feature">
           <div>
-            <p className="eyebrow">03 / Document ingestion + evidence</p>
+            <p className="eyebrow">Evidence Workbench</p>
             <h2>
               Change the evidence.
               <br />
@@ -123,13 +126,13 @@ export default function Home() {
           </div>
           <div className="evidence-graphic" aria-hidden="true">
             <div className="evidence-line">
-              <span>01</span> SELECT SOURCE DOCUMENTS <b>↘</b>
+              <span>01</span> Select source documents <b>→</b>
             </div>
             <div className="evidence-line">
-              <span>02</span> RETRIEVE TRACEABLE PASSAGES <b>↘</b>
+              <span>02</span> Retrieve traceable passages <b>→</b>
             </div>
             <div className="evidence-line">
-              <span>03</span> COMPARE, REPLAY, EXPORT <b>↗</b>
+              <span>03</span> Compare, replay &amp; export <b>↗</b>
             </div>
             <p>Prepared corpus · source offsets · recorded run</p>
           </div>
@@ -137,7 +140,7 @@ export default function Home() {
         <section className="section" id="capabilities">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">04 / Capabilities</p>
+              <p className="eyebrow">Capabilities</p>
               <h2>
                 The whole path
                 <br />
@@ -146,11 +149,8 @@ export default function Home() {
             </div>
           </div>
           <div className="capability-grid">
-            {capabilities.map((item, index) => (
+            {capabilities.map((item) => (
               <article key={item.title}>
-                <span className="capability-symbol" aria-hidden="true">
-                  {["[↗]", "{…}", "</>"][index]}
-                </span>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
                 <span className="capability-tools">{item.tools}</span>
@@ -161,32 +161,24 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section className="section experience-section">
-          <div>
-            <p className="eyebrow">05 / In practice</p>
-            <h2>
-              Engineering
-              <br />
-              <em>in context.</em>
-            </h2>
+        <section className="section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Experience</p>
+              <h2>
+                Engineering <em>in context.</em>
+              </h2>
+            </div>
             <Link href="/about" className="text-link">
-              More about me ↗
+              Full experience &amp; background ↗
             </Link>
           </div>
-          <div className="experience-list">
+          <div className="capability-grid">
             {experience.map((entry) => (
               <article key={entry.organization}>
-                <div className="experience-meta">
-                  <span>{entry.duration}</span>
-                  <span>
-                    {entry.type === "apprenticeship"
-                      ? "Internship"
-                      : "Professional work"}
-                  </span>
-                </div>
+                <span className="eyebrow">{entry.duration}</span>
                 <h3>{entry.organization}</h3>
-                <span className="experience-title">{entry.title}</span>
-                <p>{entry.description}</p>
+                <p>{entry.title}</p>
               </article>
             ))}
           </div>
@@ -194,7 +186,7 @@ export default function Home() {
         <section className="section principles">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">06 / Engineering principles</p>
+              <p className="eyebrow">Principles</p>
               <h2>
                 Make the behavior <em>visible.</em>
               </h2>

@@ -35,7 +35,8 @@ export default function PipelineTrace({
         {trace.steps.map((step) => (
           <li
             key={step.id}
-            className="flex items-center justify-between gap-3 text-xs"
+            data-status={step.status}
+            className="trace-step flex items-center justify-between gap-3 text-xs"
           >
             <span className="flex gap-2 items-center">
               {step.status === "complete" ? (

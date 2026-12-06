@@ -21,7 +21,7 @@ export default function ProjectsPage() {
           explained through their implementation, constraints, and lessons.
         </p>
       </header>
-      <ProjectList />
+      <ProjectList filterable />
     </main>
   );
 }

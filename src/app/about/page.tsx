@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { experience, capabilities, profile } from "@/data/portfolio";
 import resume from "@/data/resume.json";
+import CopyEmailButton from "@/components/portfolio/CopyEmailButton";
 export const metadata: Metadata = {
   title: "About",
   description:
@@ -27,13 +28,14 @@ export default function AboutPage() {
           <a href={`mailto:${profile.email}`} className="button-primary">
             Get in touch ↗
           </a>
+          <CopyEmailButton email={profile.email} />
           <a
             href="/docs/Lalu_FullStack-AI-Resume.pdf"
             className="text-link"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read résumé ↗
+            Read resume ↗
           </a>
         </div>
       </header>

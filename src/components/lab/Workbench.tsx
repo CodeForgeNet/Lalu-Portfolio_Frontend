@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Download, Pause, Play, Pin, SkipForward, Square, X } from "lucide-react";
 import Link from "next/link";
 import { exportRun } from "@/lib/lab/core";
@@ -16,10 +16,12 @@ const questions = [
   "What was the production p95 latency during the sample incident?",
 ];
 
-export default function Workbench({ corpus, recorded, offline = false }: { corpus: Corpus; recorded: Run | null; offline?: boolean }) {
+export default function Workbench({ corpus: initialCorpus, recorded, offline = false }: { corpus: Corpus; recorded: Run | null; offline?: boolean }) {
   const investigation = useInvestigation();
   const { displayed, busy, replay } = investigation;
-  const [documentIds, setDocumentIds] = useState(corpus.documents.map(d => d.id));
+  const [corpus, setCorpus] = useState(initialCorpus);
+  const [isOffline, setIsOffline] = useState(offline);
+  const [documentIds, setDocumentIds] = useState(initialCorpus.documents.map(d => d.id));
   const [documentId, setDocumentId] = useState("webhook-incident");
   const [highlight, setHighlight] = useState<Passage | null>(null);
   const [question, setQuestion] = useState(questions[0]);
@@ -27,6 +29,22 @@ export default function Workbench({ corpus, recorded, offline = false }: { corpu
   const [tab, setTab] = useState("investigation");
   const [pinned, setPinned] = useState<Run | null>(null);
   const document = corpus.documents.find(d => d.id === documentId) || corpus.documents[0];
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/lab/documents", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("unavailable"))))
+      .then((data: Corpus) => {
+        if (data && typeof data.version === "string" && Array.isArray(data.documents) && Array.isArray(data.chunks)) {
+          setCorpus(data);
+        }
+        setIsOffline(false);
+      })
+      .catch((err) => {
+        if (err?.name !== "AbortError") setIsOffline(true);
+      });
+    return () => controller.abort();
+  }, []);
 
   function openPassage(passage: Passage) { setDocumentId(passage.documentId); setHighlight(passage); setTab("documents"); }
   function download(run: Run) {
@@ -44,7 +62,7 @@ export default function Workbench({ corpus, recorded, offline = false }: { corpu
       {recorded && <button className={styles.button} disabled={busy} onClick={() => { investigation.startReplay(recorded, true); setTab("investigation"); }}><Play size={14} /> Explore a recorded run</button>}
     </header>
 
-    {offline && <p className={styles.status} role="status">The live backend is unavailable. You can read the bundled documents and explore the recorded run. Live investigation will be available when the backend reconnects.</p>}
+    {isOffline && <p className={styles.status} role="status">The live backend is unavailable. You can read the bundled documents and explore the recorded run. Live investigation will be available when the backend reconnects.</p>}
     <details className={styles.how}>
       <summary>How this works & document preparation</summary>
       <p>These four Markdown documents were prepared before you arrived: split by headings and paragraphs, embedded, and indexed in a separate collection. Long passages use 400-word windows with 60 words of overlap. Source offsets point back to the original text.</p>

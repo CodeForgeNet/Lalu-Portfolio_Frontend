@@ -34,10 +34,7 @@ export default function Header() {
           <span className="monogram">
             lk<span>.</span>
           </span>
-          <span>
-            Lalu Kumar
-            <span className="wordmark-note">Applied AI & engineering</span>
-          </span>
+          <span>Lalu Kumar</span>
         </Link>
         <button
           ref={toggle}
@@ -71,6 +68,7 @@ export default function Header() {
           </Link>
         </div>
       </nav>
+      <span className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }

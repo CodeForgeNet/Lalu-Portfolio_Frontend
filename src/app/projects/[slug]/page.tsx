@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { studies } from "@/data/portfolio";
 import Architecture from "@/components/portfolio/Architecture";
+import CaseToc from "@/components/portfolio/CaseToc";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -31,8 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const study = studies.find((item) => item.slug === slug);
+  const index = studies.findIndex((item) => item.slug === slug);
+  const study = studies[index];
   if (!study) notFound();
+  const nextStudy = studies[(index + 1) % studies.length];
   return (
     <main className="shell page-body" id="main-content" tabIndex={-1}>
       <header className="page-intro">
@@ -43,7 +46,9 @@ export default async function ProjectPage({ params }: Props) {
           {study.category} / {study.year}
         </p>
         <h1>
-          {study.title}
+          <span style={{ viewTransitionName: `project-title-${study.slug}` }}>
+            {study.title}
+          </span>
           <br />
           <em>{study.headline}</em>
         </h1>
@@ -81,14 +86,17 @@ export default async function ProjectPage({ params }: Props) {
       </div>
       {study.architecture && <Architecture architecture={study.architecture} />}
       <div className="case-body">
-        <nav className="case-toc" aria-label="In this case study">
-          {study.sections.map((section, index) => (
-            <a key={section.title} href={`#section-${index}`}>
-              {section.title}
-            </a>
-          ))}
-          {study.decisions && <a href="#decisions">Decision records</a>}
-        </nav>
+        <CaseToc
+          items={[
+            ...study.sections.map((section, index) => ({
+              id: `section-${index}`,
+              label: section.title,
+            })),
+            ...(study.decisions
+              ? [{ id: "decisions", label: "Decision records" }]
+              : []),
+          ]}
+        />
         <div>
           {study.sections.map((section, index) => (
             <section
@@ -125,9 +133,17 @@ export default async function ProjectPage({ params }: Props) {
             <span className="eyebrow">Evidence & scope</span>
             <p>{study.evidence}</p>
           </aside>
-          <Link href="/projects" className="text-link section-more">
-            ← Explore the other projects
-          </Link>
+          <div className="case-next">
+            <Link href="/projects" className="text-link">
+              ← All projects
+            </Link>
+            <Link href={`/projects/${nextStudy.slug}`} className="case-next-card">
+              <span className="eyebrow">Next case study</span>
+              <strong>
+                {nextStudy.title} <span aria-hidden="true">↗</span>
+              </strong>
+            </Link>
+          </div>
         </div>
       </div>
     </main>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Download, Play, ShieldCheck } from "lucide-react";
 import type { Passage, Run } from "@/lib/lab/types";
@@ -9,10 +9,26 @@ import { Answer, RunMetrics, Sources, Trace } from "./RunView";
 import { useInvestigation } from "./useInvestigation";
 import styles from "./workbench.module.css";
 
-export default function ReliabilityLab({ scenarios = fallbackScenarios, offline = false }: { scenarios?: ReliabilityScenario[]; offline?: boolean }) {
+export default function ReliabilityLab({ scenarios: initialScenarios = fallbackScenarios, offline = false }: { scenarios?: ReliabilityScenario[]; offline?: boolean }) {
   const investigation = useInvestigation();
-  const [selectedId, setSelectedId] = useState(scenarios[0]?.id || fallbackScenarios[0].id);
+  const [scenarios, setScenarios] = useState(initialScenarios);
+  const [isOffline, setIsOffline] = useState(offline);
+  const [selectedId, setSelectedId] = useState(initialScenarios[0]?.id || fallbackScenarios[0].id);
   const [selectedPassage, setSelectedPassage] = useState<Passage | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/lab/reliability/scenarios", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("unavailable"))))
+      .then((data: { scenarios?: ReliabilityScenario[] }) => {
+        if (Array.isArray(data?.scenarios) && data.scenarios.length > 0) setScenarios(data.scenarios);
+        setIsOffline(false);
+      })
+      .catch((err) => {
+        if (err?.name !== "AbortError") setIsOffline(true);
+      });
+    return () => controller.abort();
+  }, []);
   const scenario = scenarios.find(item => item.id === selectedId) || fallbackScenarios.find(item => item.id === selectedId) || fallbackScenarios[0];
   const fixtures = fallbackFixtures[scenario.id];
   const live = investigation.displayed;
@@ -36,14 +52,14 @@ export default function ReliabilityLab({ scenarios = fallbackScenarios, offline 
     <Link href="/lab" className={styles.back}>← Back to the Lab</Link>
     <header className={styles.header}>
       <div><span className={styles.eyebrow}>AI reliability lab · Curated failure modes</span><h1>Break the answer.<br /><em>Inspect the guardrails.</em></h1><p>Run the same evidence through a deliberately weak recorded prompt and the guarded pipeline. Checks are transparent rules, not a universal safety score.</p></div>
-      <button className={`${styles.button} ${styles.primary}`} disabled={offline || investigation.busy} onClick={run}><ShieldCheck size={15} /> {investigation.busy ? "Running guarded check" : "Run live guarded check"}</button>
+      <button className={`${styles.button} ${styles.primary}`} disabled={isOffline || investigation.busy} onClick={run}><ShieldCheck size={15} /> {investigation.busy ? "Running guarded check" : "Run live guarded check"}</button>
     </header>
 
-    {offline && <p className={styles.status} role="status">Live backend unavailable. Recorded naive and guarded runs remain available; reconnect backend to run the guarded pipeline.</p>}
+    {isOffline && <p className={styles.status} role="status">Live backend unavailable. Recorded naive and guarded runs remain available; reconnect backend to run the guarded pipeline.</p>}
     <p className={styles.how}><strong>How comparison works:</strong> the naive answer is a pre-recorded weak-prompt baseline loaded immediately. Clicking <em>Run live guarded check</em> sends this fixed scenario to the guarded pipeline. Compare its answer, citations, trace, and checks against that baseline.</p>
     <section className={styles.collection} aria-labelledby="scenario-title">
       <span className={styles.eyebrow}>Choose an incident</span><h2 id="scenario-title">What should fail?</h2>
-      <div className={styles.suggestions} aria-label="Reliability scenarios">{scenarios.map(item => <button key={item.id} className={item.id === scenario.id ? styles.primary : styles.button} onClick={() => { setSelectedId(item.id); setSelectedPassage(null); investigation.exitReplay(); }} aria-pressed={item.id === scenario.id}>{item.title}</button>)}</div>
+      <div className={styles.suggestions} aria-label="Reliability scenarios">{scenarios.map(item => <button key={item.id} className={`${styles.button} ${item.id === scenario.id ? styles.primary : ""}`} onClick={() => { setSelectedId(item.id); setSelectedPassage(null); investigation.exitReplay(); }} aria-pressed={item.id === scenario.id}>{item.title}</button>)}</div>
       <p className={styles.muted}>{scenario.threat}</p><p className={styles.small}>Fixed question: {scenario.question} · {scenario.documentIds.length} selected documents · corpus {scenario.corpusVersion}</p>
     </section>
 

@@ -9,8 +9,8 @@ export default function Image() {
       style={{
         width: "100%",
         height: "100%",
-        background: "#151716",
-        color: "#f0eee6",
+        background: "#fdfdfd",
+        color: "#000000",
         display: "flex",
         flexDirection: "column",
         padding: 72,
@@ -25,7 +25,7 @@ export default function Image() {
         }}
       >
         <span>Lalu Kumar</span>
-        <span style={{ color: "#edac83" }}>Applied AI Systems Lab</span>
+        <span style={{ color: "#495940" }}>Applied AI Systems Lab</span>
       </div>
       <div
         style={{
@@ -36,9 +36,9 @@ export default function Image() {
         }}
       >
         <span>From model</span>
-        <span style={{ color: "#edac83" }}>to working system.</span>
+        <span style={{ color: "#495940" }}>to working system.</span>
       </div>
-      <div style={{ fontSize: 25, color: "#adb4aa" }}>
+      <div style={{ fontSize: 25, color: "#707070" }}>
         AI Systems & Full Stack Engineer
       </div>
     </div>,

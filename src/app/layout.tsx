@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/portfolio/Footer";
+import { ShaderArt } from "@/components/ui/shader-art";
 import { profile } from "@/data/portfolio";
 const inter = Inter({
   subsets: ["latin"],
@@ -51,7 +52,18 @@ export default function RootLayout({
   };
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${mono.variable}`}>
+      <body className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+        <ShaderArt
+          className="pointer-events-none fixed inset-0 -z-10"
+          colors={{
+            base: "var(--color-bg)",
+            accent: "var(--color-accent)",
+            ink: "var(--color-text)",
+          }}
+          intensity={0.45}
+          interactive={false}
+          speed={0.8}
+        />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

@@ -25,7 +25,7 @@
       "stars": "330k",
       "pr_number": "PR #52513",
       "pr_url": "https://github.com/OpenClaw/OpenClaw/pull/52513",
-      "description": "Fixed critical gateway auth regression — async SecretRef pattern eliminated synchronous blocking across 5 command paths, restoring service for 1M+ weekly active users.",
+      "description": "Fixed critical gateway auth regression. Async SecretRef pattern eliminated synchronous blocking across 5 command paths, restoring service for 1M+ weekly active users.",
       "impact": "Restored 1M+ WAU service; closed 5 related issues"
     },
     {
@@ -33,7 +33,7 @@
       "stars": "330k",
       "pr_number": "PR #65354",
       "pr_url": "https://github.com/OpenClaw/OpenClaw/pull/65354",
-      "description": "Fixed idempotency key propagation in subagent gateway — prevented duplicate webhook processing in distributed agentic workflows.",
+      "description": "Fixed idempotency key propagation in subagent gateway, preventing duplicate webhook processing in distributed agentic workflows.",
       "impact": "Eliminated request duplication critical for financial workflows"
     },
     {
@@ -41,7 +41,7 @@
       "stars": "227k",
       "pr_number": "PR #60883",
       "pr_url": "https://github.com/NousResearch/hermes-agent/pull/60883",
-      "description": "Optimized session message pagination — fixed unbounded state blob growth from missing cleanup on session boundaries.",
+      "description": "Optimized session message pagination and fixed unbounded state blob growth from missing cleanup on session boundaries.",
       "impact": "40% reduction in per-interaction token consumption (applied in Genesis Forge)"
     }
   ],
@@ -101,7 +101,7 @@
       "organization": "QSpiders Development Center",
       "location": "Noida, India · On-site",
       "duration": "Jan 2024 – Dec 2024",
-      "type": "apprenticeship",
+      "type": "internship",
       "details": [
         "Optimized Spring Boot RESTful services via PostgreSQL indexing and JPA query tuning, cutting API response times by 30% across 5 core endpoints.",
         "Reduced team development overhead by 40% by introducing generic repository patterns and automated DTO mapping (Lombok + MapStruct) across a 12-module monorepo."

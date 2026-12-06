@@ -35,12 +35,14 @@ export default function LabPage() {
             selected for a question, then remove a source and compare the
             answer. Every run keeps its evidence trail.
           </p>
-          <Link className="button-primary" href="/lab/documents">
-            Open the evidence workbench <span aria-hidden="true">↗</span>
-          </Link>
-          <Link className="text-link" href="/lab/reliability">
-            Break an AI answer ↗
-          </Link>
+          <div className="hero-actions">
+            <Link className="button-primary" href="/lab/documents">
+              Open the evidence workbench <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="text-link" href="/lab/reliability">
+              Break an AI answer ↗
+            </Link>
+          </div>
         </div>
         <div className="evidence-graphic" aria-label="Evidence workbench flow">
           <div className="evidence-line">
