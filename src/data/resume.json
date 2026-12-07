@@ -1,6 +1,6 @@
 {
   "name": "Lalu Kumar",
-  "role": "AI Systems & Full Stack Engineer",
+  "role": "Full Stack & AI Engineer",
   "tagline": "Building production RAG pipelines, multi-agent systems, and AI voice infrastructure.",
   "location": "Mohali, PB, India",
   "open_to_relocation": true,
@@ -9,7 +9,7 @@
   "github": "https://github.com/CodeForgeNet",
   "linkedin": "https://www.linkedin.com/in/lalu-kumar/",
   "portfolio": "https://lalu-portfolio.vercel.app/",
-  "summary": "Full Stack & AI Engineer: biologically-inspired computer vision (NeuroSight - 100% directional accuracy, sub-100MB runtime memory), production RAG systems (98.5% retrieval precision), and multi-agent orchestration. Shipped 3 PyPI packages (TunePrompt, Genesis Forge, NeuroSight); merged critical fixes to OpenClaw (330k stars) and Anthropic MCP servers.",
+  "summary": "Full Stack and AI Engineer (TypeScript, Python, Next.js, FastAPI, PostgreSQL) shipping production agentic AI systems and SaaS for legal and real-estate workflows. Built hybrid Retrieval-Augmented Generation (RAG) at 98.5% precision, cut per-case LLM cost 125x, and published NeuroSight (PyPI), TunePrompt, and Genesis Forge (npm).",
   "personal_details": {
     "hobbies": [
       "Watching anime",
@@ -60,15 +60,15 @@
     }
   ],
   "technical_skills": {
-    "ai_llm": ["LLM-backed Systems", "LangChain", "LangGraph", "RAG Pipelines", "Semantic Chunking", "Prompt Evaluation", "LLM Cost Optimization", "Agentic Systems", "Multi-Agent Orchestration", "Human-in-the-Loop", "Agent Memory", "Agent Tracing", "LLM Observability", "Anthropic MCP", "Fine-tuning (LoRA/QLoRA)"],
+    "ai_llm": ["LLM-backed Systems", "LangChain", "LangGraph", "RAG Pipelines", "HyDE", "BM25", "RRF", "Cohere Reranking", "Semantic Chunking", "Prompt Evaluation", "LLM Cost Optimization", "Agentic Systems", "Multi-Agent Orchestration", "Human-in-the-Loop", "Agent Memory", "Agent Tracing", "LLM Observability", "Anthropic MCP", "PyTorch", "Fine-tuning (LoRA/QLoRA)"],
     "embeddings_vector": ["OpenAI Embeddings", "Gemini Embeddings", "Sentence Transformers", "Pinecone", "pgvector"],
     "ai_frameworks": ["OpenAI API", "Anthropic API", "Gemini API", "Groq", "HuggingFace Transformers"],
     "languages": ["TypeScript", "Python", "Async Programming", "Java", "JavaScript"],
-    "backend": ["Node.js", "NestJS", "Spring Boot", "FastAPI", "Microservices", "REST APIs", "WebSockets", "Socket.io"],
+    "backend": ["Node.js", "NestJS", "Express", "Prisma", "Spring Boot", "FastAPI", "Microservices", "REST APIs", "WebSockets", "Socket.io"],
     "frontend": ["Next.js 15", "React 19", "Tailwind CSS 4", "Framer Motion", "Redux Toolkit", "Zustand"],
     "cloud_devops": ["AWS Lambda", "AWS S3", "AWS EC2", "Google Cloud Platform (GCP)", "Google Cloud Run", "IAM", "Secrets Management", "Docker", "GitHub Actions CI/CD", "Supabase"],
-    "databases": ["SQL", "NoSQL", "PostgreSQL", "MongoDB", "Redis (Upstash)", "MySQL"],
-    "testing_eval": ["Postman", "LLM output evaluation", "ROUGE", "Semantic similarity scoring"]
+    "databases": ["SQL", "NoSQL", "PostgreSQL", "MongoDB", "Redis (Upstash, BullMQ)", "MySQL"],
+    "testing_eval": ["Jest", "Postman", "Git/GitHub", "LLM output evaluation", "ROUGE", "Semantic similarity scoring"]
   },
   "experience": [
     {
@@ -79,9 +79,11 @@
       "type": "full-time",
       "details": [
         "Built and shipped two production LLM-backed legal AI systems for law firms: Expert Witness Tool, a hybrid RAG pipeline using HyDE, BM25, RRF, Cohere reranking, and parent-child chunking that achieved 98.5% retrieval precision; and Drafting Tool, a fully harnessed multi-agent system with a 10-stage deterministic workflow, source traceability, and rule-based safety gates that refuse unsupported content.",
-        "Engineered guardrails separating LLM interpretation from deterministic decision logic; harnessed 7 specialized agents with typed context propagation and Jest coverage preventing hallucination. Reduced per-case cost by 125x ($2.00 → $0.016) through async queuing and SHA-256 deduplication, with sub-100ms source traceability across 100+ page documents in production."
+        "Engineered guardrails separating LLM interpretation from deterministic decision logic; harnessed 7 specialized agents with typed context propagation and Jest coverage preventing hallucination. Reduced per-case cost by 125x ($2.00 → $0.016) through async queuing and SHA-256 deduplication, with sub-100ms source traceability across 100+ page documents in production.",
+        "Replaced a $50/month narration subscription with a self-hosted Text-to-Speech (TTS) platform on Google Cloud Run: Dockerized FastAPI backend with signed playback URLs and an isolated Kokoro (PyTorch) worker using atomic claim-lease locking and S3-compatible storage.",
+        "Built BOGT-HUB, a multi-tenant CRM and warranty SaaS (Next.js, Express, Prisma, PostgreSQL) with org-scoped Role-Based Access Control (RBAC), AWS-hosted BullMQ/Redis pipelines, and NOAA weather maintenance alerts."
       ],
-      "metrics": ["98.5% retrieval precision", "10x faster response", "125x cost reduction ($2.00 → $0.016)"]
+      "metrics": ["98.5% retrieval precision", "10x faster response", "125x cost reduction ($2.00 → $0.016)", "Self-hosted Kokoro TTS ($50/mo saved)", "BOGT-HUB multi-tenant CRM"]
     },
     {
       "title": "Full Stack & AI Engineer",

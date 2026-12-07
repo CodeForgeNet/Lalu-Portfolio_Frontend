@@ -36,7 +36,7 @@ export default function Footer() {
               LinkedIn ↗
             </a>
             <a
-              href="/docs/Lalu_FullStack-AI-Resume.pdf"
+              href="/docs/Lalu_Kumar_FullStack_AI_Engineer.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >

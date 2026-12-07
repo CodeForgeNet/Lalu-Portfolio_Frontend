@@ -30,7 +30,7 @@ export default function AboutPage() {
           </a>
           <CopyEmailButton email={profile.email} />
           <a
-            href="/docs/Lalu_FullStack-AI-Resume.pdf"
+            href="/docs/Lalu_Kumar_FullStack_AI_Engineer.pdf"
             className="text-link"
             target="_blank"
             rel="noopener noreferrer"
