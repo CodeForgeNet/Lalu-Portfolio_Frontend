@@ -14,10 +14,7 @@ export default function Home() {
       <div className="shell">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="signal-square" aria-hidden="true" />
-              {profile.role}
-            </p>
+            <p className="eyebrow">{profile.role}</p>
             <h1>
               From model
               <br />

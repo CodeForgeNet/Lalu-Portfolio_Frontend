@@ -51,7 +51,15 @@ export default function RootLayout({
     sameAs: [profile.github, profile.linkedin],
   };
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("color-scheme");if(t==="light"||t==="dark"){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.dataset.theme=t;}}catch{}`,
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
         <ShaderArt
           className="pointer-events-none fixed inset-0 -z-10"

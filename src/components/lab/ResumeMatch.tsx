@@ -110,7 +110,7 @@ export default function ResumeMatch() {
     </header>
 
     <section className={styles.privacy} aria-label="Privacy notice">
-      <strong>Private by default.</strong> Analysis runs in this browser. Nothing is saved. Refreshing or leaving this page clears the JD.
+      <strong>Private &amp; local.</strong> Runs Needle (~29MB browser model, not an API) takes a moment; nothing saved, refresh clears JD.
     </section>
 
     <section className={styles.workspace} aria-label="Resume match analyzer">

@@ -2,20 +2,27 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --color-bg: #fdfdfd;
-  --color-surface: #ffffff;
-  --color-surface-2: #edf0f4;
-  --color-border: #e7e7ee;
-  --color-text: #000000;
-  --color-text-muted: #707070;
-  --color-accent: #495940;
-  --color-accent-blue: #708265;
-  --color-accent-dim: rgba(175, 190, 165, 0.24);
-  --color-accent-glow: rgba(175, 190, 165, 0.34);
-  --color-success: #495940;
-  --color-warning: #b45309;
-  --color-error: #b3191f;
-  color-scheme: light;
+  color-scheme: light dark;
+  --color-bg: light-dark(#fdfdfd, #111311);
+  --color-surface: light-dark(#ffffff, #181b18);
+  --color-surface-2: light-dark(#edf0f4, #202420);
+  --color-border: light-dark(#e7e7ee, #2b302b);
+  --color-text: light-dark(#000000, #f3f4f2);
+  --color-text-muted: light-dark(#707070, #9da39a);
+  --color-accent: light-dark(#495940, #8ba87a);
+  --color-accent-blue: light-dark(#708265, #9cb88b);
+  --color-accent-dim: light-dark(rgba(175, 190, 165, 0.24), rgba(139, 168, 122, 0.2));
+  --color-accent-glow: light-dark(rgba(175, 190, 165, 0.34), rgba(139, 168, 122, 0.32));
+  --color-success: light-dark(#495940, #8ba87a);
+  --color-warning: light-dark(#b45309, #f59e0b);
+  --color-error: light-dark(#b3191f, #f87171);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 }
 
 @theme inline {
@@ -196,6 +203,7 @@ em {
   font-size: 0.875rem;
   font-weight: 500;
   min-width: 0;
+  margin-right: auto;
 }
 
 .monogram {
@@ -291,6 +299,51 @@ em {
   display: none;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle .theme-icon-light {
+  display: none;
+}
+
+.theme-toggle .theme-icon-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-toggle {
+    .theme-icon-light {
+      display: inline-flex;
+    }
+    .theme-icon-dark {
+      display: none;
+    }
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle {
+  .theme-icon-light {
+    display: inline-flex;
+  }
+  .theme-icon-dark {
+    display: none;
+  }
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -301,25 +354,6 @@ em {
 
 .hero-copy>* {
   min-width: 0;
-}
-
-.hero-copy>.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.signal-square {
-  height: 7px;
-  width: 7px;
-  border-radius: 2px;
-  background: var(--color-accent);
-  display: inline-block;
-  box-shadow: 0 0 8px rgba(73, 89, 64, 0.45);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: signalPulse 2.6s ease-in-out infinite;
-  }
 }
 
 .hero-role {
@@ -377,13 +411,6 @@ h1 em {
   display: block;
   object-fit: contain;
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-  transition: transform 0.25s ease;
-}
-
-.hero-portrait-card:hover .hero-portrait-img {
-  @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(-4px);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -491,20 +518,6 @@ h1 em {
 
   to {
     box-shadow: 0 4px 20px rgba(28, 42, 41, 0.06);
-  }
-}
-
-@keyframes signalPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.45;
-    transform: scale(0.85);
   }
 }
 
@@ -728,19 +741,6 @@ h2 {
   font-weight: 450;
   line-height: 1.2;
   letter-spacing: -0.04em;
-}
-
-.hero h1 em,
-.section-heading h2 em,
-.lab-feature h2 em {
-  background: linear-gradient(
-    transparent 62%,
-    color-mix(in srgb, var(--color-accent) 16%, transparent) 62%
-  );
-  border-radius: 3px;
-  padding-inline: 0.08em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .section h2,
