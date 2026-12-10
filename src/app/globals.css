@@ -12,16 +12,27 @@
   --color-accent: light-dark(#495940, #8ba87a);
   --color-accent-blue: light-dark(#708265, #9cb88b);
   --color-accent-dim: light-dark(rgba(175, 190, 165, 0.24), rgba(139, 168, 122, 0.2));
-  --color-accent-glow: light-dark(rgba(175, 190, 165, 0.34), rgba(139, 168, 122, 0.32));
+  --color-accent-glow: light-dark(rgba(175, 190, 165, 0.34), rgba(139, 168, 122, 0.16));
+  --portrait-glow-y: 45%;
+  --portrait-filter: none;
   --color-success: light-dark(#495940, #8ba87a);
   --color-warning: light-dark(#b45309, #f59e0b);
   --color-error: light-dark(#b3191f, #f87171);
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
+    --portrait-glow-y: 60%;
+    --portrait-filter: brightness(0.92) contrast(1.04);
   }
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    --portrait-glow-y: 60%;
+    --portrait-filter: brightness(0.92) contrast(1.04);
   }
 }
 
@@ -394,7 +405,7 @@ h1 em {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: radial-gradient(circle at 50% 45%,
+  background: radial-gradient(circle at 50% var(--portrait-glow-y, 45%),
       var(--color-accent-glow) 0%,
       transparent 65%);
 
@@ -410,7 +421,8 @@ h1 em {
   height: auto;
   display: block;
   object-fit: contain;
-  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, light-dark(#000, rgba(0, 0, 0, 0.35)) 84%, transparent 100%);
+  filter: var(--portrait-filter, none);
 }
 
 @media (prefers-reduced-motion: no-preference) {
