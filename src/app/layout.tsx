@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name} — AI Systems, RAG & Full Stack Engineer`,
+    default: `${profile.name} | AI Systems, RAG & Full Stack Engineer`,
     template: `%s | ${profile.name}`,
   },
   description: profile.description,
@@ -26,14 +26,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Lalu Kumar — Applied AI Systems Lab",
-    title: `${profile.name} — AI Systems, RAG & Full Stack Engineer`,
+    siteName: "Lalu Kumar | Applied AI Systems Lab",
+    title: `${profile.name} | AI Systems, RAG & Full Stack Engineer`,
     description: profile.description,
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — AI Systems, RAG & Full Stack Engineer`,
+    title: `${profile.name} | AI Systems, RAG & Full Stack Engineer`,
     description: profile.description,
     images: ["/opengraph-image"],
   },

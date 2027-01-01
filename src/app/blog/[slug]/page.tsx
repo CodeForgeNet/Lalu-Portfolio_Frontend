@@ -12,26 +12,19 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
-function safeFaqJsonLd(raw?: string): string | null {
-  if (!raw) return null;
-  try {
-    return JSON.stringify(JSON.parse(raw)).replace(/</g, "\\u003c");
-  } catch {
-    return null;
-  }
-}
-
 const CLOUDINARY_UPLOAD = "/image/upload/";
 
-function cloudinaryImageVariants(url: string): string[] {
+function cloudinaryTransform(url: string, transform: string): string {
   const idx = url.indexOf(CLOUDINARY_UPLOAD);
-  if (idx === -1) return [url];
-  const base = url.slice(0, idx + CLOUDINARY_UPLOAD.length);
-  const rest = url.slice(idx + CLOUDINARY_UPLOAD.length);
+  if (idx === -1) return url;
+  return `${url.slice(0, idx + CLOUDINARY_UPLOAD.length)}${transform}/${url.slice(idx + CLOUDINARY_UPLOAD.length)}`;
+}
+
+function cloudinaryImageVariants(url: string): string[] {
   return [
-    `${base}c_fill,ar_16:9,w_1200,h_675,f_auto,q_auto/${rest}`,
-    `${base}c_fill,ar_4:3,w_1200,h_900,f_auto,q_auto/${rest}`,
-    `${base}c_fill,ar_1:1,w_1200,h_1200,f_auto,q_auto/${rest}`,
+    cloudinaryTransform(url, "c_fill,g_auto,ar_16:9,w_1200,h_675,f_auto,q_auto"),
+    cloudinaryTransform(url, "c_fill,g_auto,ar_4:3,w_1200,h_900,f_auto,q_auto"),
+    cloudinaryTransform(url, "c_fill,g_auto,ar_1:1,w_1200,h_1200,f_auto,q_auto"),
   ];
 }
 
@@ -50,7 +43,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     post.seoMeta?.metaDescription ||
     post.bodyMarkdown.replace(/[#*_`>\[\]()]/g, "").trim().slice(0, 160);
   const cover = safeCoverImageUrl(post.coverImageUrl);
-  const ogImage = cover ?? "/opengraph-image";
+  const ogImage = cover
+    ? cloudinaryTransform(cover, "c_fill,g_auto,w_1200,h_630,cs_srgb/f_jpg,q_auto")
+    : "/opengraph-image";
   return {
     title,
     description,
@@ -79,7 +74,6 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogPostBySlug(slug).catch(() => null);
   if (!post) notFound();
 
-  const faqJsonLd = safeFaqJsonLd(post.seoMeta?.faqJsonLd);
   const cover = safeCoverImageUrl(post.coverImageUrl);
   const canonicalUrl = `${siteBaseUrl()}/blog/${post.slug}`;
   const description =
@@ -164,12 +158,6 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: blogPostingJsonLd }}
       />
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: faqJsonLd }}
-        />
-      )}
     </main>
   );
 }

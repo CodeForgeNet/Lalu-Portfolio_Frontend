@@ -36,7 +36,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { page: rawPage } = await searchParams;
   const page = parsePage(rawPage);
   const canonical = pageHref(page);
-  const title = page > 1 ? `Blog — Page ${page}` : "Blog";
+  const title = page > 1 ? `Blog - Page ${page}` : "Blog";
   return {
     title,
     description:
@@ -75,7 +75,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   const collectionJsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: page > 1 ? `Blog — Page ${page}` : "Blog",
+    name: page > 1 ? `Blog - Page ${page}` : "Blog",
     url: `${profile.url}${pageHref(page)}`,
     description:
       "Articles and technical notes on applied AI systems, RAG, LLM reliability, and software engineering.",

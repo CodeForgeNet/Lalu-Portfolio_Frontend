@@ -6,12 +6,12 @@ import CopyEmailButton from "@/components/portfolio/CopyEmailButton";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Lalu Kumar — AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+    "Lalu Kumar | AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About | Lalu Kumar",
     description:
-      "Lalu Kumar — AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+      "Lalu Kumar | AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
     url: "/about",
     images: ["/opengraph-image"],
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About | Lalu Kumar",
     description:
-      "Lalu Kumar — AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+      "Lalu Kumar | AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
     images: ["/opengraph-image"],
   },
 };
