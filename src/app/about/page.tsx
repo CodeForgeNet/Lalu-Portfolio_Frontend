@@ -6,12 +6,12 @@ import CopyEmailButton from "@/components/portfolio/CopyEmailButton";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Lalu Kumar | AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+    "Experience, certifications, and background of Lalu Kumar — Senior AI & Software Engineer building reliable AI products and full-stack web apps.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About | Lalu Kumar",
     description:
-      "Lalu Kumar | AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+      "Experience, certifications, and background of Lalu Kumar — Senior AI & Software Engineer building reliable AI products and full-stack web apps.",
     url: "/about",
     images: ["/opengraph-image"],
   },
@@ -19,11 +19,17 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About | Lalu Kumar",
     description:
-      "Lalu Kumar | AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+      "Experience, certifications, and background of Lalu Kumar — Senior AI & Software Engineer building reliable AI products and full-stack web apps.",
     images: ["/opengraph-image"],
   },
 };
 export default function AboutPage() {
+  const profileJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${profile.url}/about`,
+    mainEntity: { "@id": `${profile.url}/#person` },
+  }).replace(/</g, "\\u003c");
   return (
     <main className="shell page-body" id="main-content" tabIndex={-1}>
       <header className="page-intro">
@@ -34,9 +40,9 @@ export default function AboutPage() {
           <em>Responsible for the system.</em>
         </h1>
         <p>
-          I’m Lalu Kumar, an AI Systems & Full Stack Engineer. My work spans
-          evidence-gated document systems, agent orchestration, open-source
-          infrastructure, and the product interfaces that make them useful.
+          I’m Lalu Kumar, a Senior AI &amp; Software Engineer. I turn complex AI
+          models into dependable products—from legal document systems and voice
+          workflows to open-source tools and clean, everyday interfaces.
         </p>
         <div className="hero-actions">
           <a href={`mailto:${profile.email}`} className="button-primary">
@@ -103,11 +109,20 @@ export default function AboutPage() {
       <section className="section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Background</p>
-            <h2>Always learning.</h2>
+            <p className="eyebrow">Credentials &amp; Education</p>
+            <h2>Verified background.</h2>
           </div>
         </div>
         <div className="capability-grid">
+          {resume.certifications.map((cert) => (
+            <article key={cert.title}>
+              <h3>{cert.title}</h3>
+              <p>{cert.organization}</p>
+              <span className="capability-tools">
+                {cert.year ? `Certified · ${cert.year}` : "Certification"}
+              </span>
+            </article>
+          ))}
           {resume.education.map((entry) => (
             <article key={entry.degree}>
               <h3>{entry.degree}</h3>
@@ -124,6 +139,10 @@ export default function AboutPage() {
           </article>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: profileJsonLd }}
+      />
     </main>
   );
 }

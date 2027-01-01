@@ -118,4 +118,29 @@
   .readerHeader { padding: 20px; }
 }
 @media (max-width: 440px) { .formActions { align-items: stretch; flex-direction: column; } .inspector { grid-template-columns: 1fr; } .questionForm { padding: 16px; } .stage { flex: 1 1 100%; } .connector { display: none; } }
+
+/* Frosted readability backing over the animated shader bg */
+.collection,
+.compareCard,
+.readerBody,
+.questionForm,
+.trace,
+.source,
+.replayControls,
+.how {
+  background: var(--color-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.how {
+  border-radius: 0.5rem;
+  padding: 1rem 1.125rem;
+}
+.header p {
+  background: var(--color-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
 @media (prefers-reduced-motion: reduce) { .spinner, .source { animation: none; } .workbench * { scroll-behavior: auto; transition: none; } }

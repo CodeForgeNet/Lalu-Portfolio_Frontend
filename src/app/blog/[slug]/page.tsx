@@ -122,38 +122,80 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main className="shell page-body" id="main-content" tabIndex={-1}>
-      <header className="page-intro">
-        <Link href="/blog" className="text-link">
-          ← Blog
-        </Link>
-        <p className="eyebrow">
-          {post.niche ? `${post.niche} / ` : ""}
-          {dateLabel}
-        </p>
-        <h1>{post.title}</h1>
-        {post.sourceUrl && (
-          <p>
-            <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-              Original source ↗
-            </a>
-          </p>
-        )}
-        {cover && (
-          <Image
-            src={cover}
-            alt={post.title}
-            width={1200}
-            height={675}
-            priority
-            fetchPriority="high"
-            className="rounded-lg object-cover w-full max-w-3xl h-auto mt-6"
-            sizes="(max-width: 768px) 100vw, 768px"
-          />
-        )}
-      </header>
-      <article className="prose prose-neutral dark:prose-invert max-w-3xl">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.bodyMarkdown}</ReactMarkdown>
-      </article>
+      <div className="max-w-3xl mx-auto bg-[var(--color-bg)] border border-[var(--color-border)] rounded-2xl px-6 sm:px-10 py-8 sm:py-12">
+        <header className="page-intro">
+            <Link href="/blog" className="text-link">
+              ← Blog
+            </Link>
+            <p className="eyebrow">
+              {post.niche ? `${post.niche} / ` : ""}
+              {dateLabel}
+            </p>
+            <h1>{post.title}</h1>
+            {post.sourceUrl && (
+              <p>
+                <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                  Original source ↗
+                </a>
+              </p>
+            )}
+            {cover && (
+              <Image
+                src={cover}
+                alt={post.title}
+                width={1200}
+                height={675}
+                priority
+                fetchPriority="high"
+                className="rounded-lg object-cover w-full h-auto mt-6"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            )}
+          </header>
+          <article
+            className="prose max-w-none"
+            style={
+              {
+                "--tw-prose-body": "var(--color-text)",
+                "--tw-prose-headings": "var(--color-text)",
+                "--tw-prose-lead": "var(--color-text-muted)",
+                "--tw-prose-links": "var(--color-accent)",
+                "--tw-prose-bold": "var(--color-text)",
+                "--tw-prose-counters": "var(--color-text-muted)",
+                "--tw-prose-bullets": "var(--color-accent)",
+                "--tw-prose-hr": "var(--color-border)",
+                "--tw-prose-quotes": "var(--color-text)",
+                "--tw-prose-quote-borders": "var(--color-accent)",
+                "--tw-prose-captions": "var(--color-text-muted)",
+                "--tw-prose-code": "var(--color-text)",
+                "--tw-prose-pre-code": "var(--color-text)",
+                "--tw-prose-pre-bg": "var(--color-surface-2)",
+                "--tw-prose-th-borders": "var(--color-border)",
+                "--tw-prose-td-borders": "var(--color-border)",
+              } as React.CSSProperties
+            }
+          >
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.bodyMarkdown}</ReactMarkdown>
+          </article>
+          <aside className="evidence-note mt-12">
+            <p className="eyebrow">Written by {profile.name} · {profile.role}</p>
+            <p>
+              I build reliable AI products, search (RAG) pipelines, and full-stack
+              web apps. Explore real case studies or test live demos in the lab.
+            </p>
+            <div className="hero-actions">
+              <Link href="/lab" className="button-primary">
+                Try the AI lab <span aria-hidden="true">↗</span>
+              </Link>
+              <Link href="/projects" className="text-link">
+                View case studies ↗
+              </Link>
+              <Link href="/about" className="text-link">
+                About &amp; resume ↗
+              </Link>
+            </div>
+          </aside>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: blogPostingJsonLd }}

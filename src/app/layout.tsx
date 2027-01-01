@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/portfolio/Footer";
 import { ShaderArt } from "@/components/ui/shader-art";
 import { profile } from "@/data/portfolio";
+import resume from "@/data/resume.json";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -18,22 +19,25 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name} | AI Systems, RAG & Full Stack Engineer`,
+    default: `${profile.name} | ${profile.role}`,
     template: `%s | ${profile.name}`,
   },
   description: profile.description,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Lalu Kumar | Applied AI Systems Lab",
-    title: `${profile.name} | AI Systems, RAG & Full Stack Engineer`,
+    siteName: profile.name,
+    title: `${profile.name} | ${profile.role}`,
     description: profile.description,
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} | AI Systems, RAG & Full Stack Engineer`,
+    title: `${profile.name} | ${profile.role}`,
     description: profile.description,
     images: ["/opengraph-image"],
   },
@@ -58,10 +62,24 @@ export default function RootLayout({
           "@type": "Place",
           name: profile.location,
         },
+        alumniOf: resume.education.map((entry) => ({
+          "@type": "CollegeOrUniversity",
+          name: entry.institution,
+        })),
+        hasCredential: resume.certifications.map((cert) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: cert.title,
+          recognizedBy: {
+            "@type": "Organization",
+            name: cert.organization,
+          },
+        })),
         knowsAbout: [
           "AI Systems",
           "Retrieval-Augmented Generation",
           "Multi-Agent Systems",
+          "LLM Evaluation",
+          "Software Architecture",
           "TypeScript",
           "Python",
           "Next.js",

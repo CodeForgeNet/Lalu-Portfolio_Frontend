@@ -23,16 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: study.summary,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
-      title: `${study.title} | Lalu Kumar`,
+      title: `${study.title} | ${profile.name}`,
       description: study.summary,
       url: `/projects/${slug}`,
-      images: ["/opengraph-image"],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${study.title} | Lalu Kumar`,
+      title: `${study.title} | ${profile.name}`,
       description: study.summary,
-      images: ["/opengraph-image"],
     },
   };
 }
@@ -43,6 +41,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!study) notFound();
   const nextStudy = studies[(index + 1) % studies.length];
   const studyUrl = `${profile.url}/projects/${study.slug}`;
+  const repoLink = study.links.find((l) => l.href.includes("github.com"))?.href;
   const studyJsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -60,6 +59,19 @@ export default async function ProjectPage({ params }: Props) {
           url: profile.url,
         },
       },
+      ...(repoLink
+        ? [
+            {
+              "@type": "SoftwareSourceCode",
+              name: study.title,
+              description: study.summary,
+              codeRepository: repoLink,
+              url: studyUrl,
+              programmingLanguage: study.technologies.slice(0, 3),
+              author: { "@id": `${profile.url}/#person` },
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

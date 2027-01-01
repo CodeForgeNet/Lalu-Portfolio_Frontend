@@ -1,30 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Workbench from "@/components/lab/Workbench";
+import { profile } from "@/data/portfolio";
 import recordedData from "@/data/lab/recorded-run.json";
 import bundledCorpus from "@/data/lab/corpus.json";
 import type { Corpus, Run } from "@/lib/lab/types";
 export const metadata: Metadata = {
-  title: "Document investigation",
+  title: "Document Investigation",
   description:
-    "Inspect retrieval, follow answer citations to their source, and compare what happens when the evidence changes.",
+    "See which paragraphs an AI read before answering, trace citations back to the original document, and compare answers when sources change.",
   alternates: { canonical: "/lab/documents" },
   openGraph: {
-    title: "Document investigation | Lalu Kumar",
+    title: "Document Investigation | Lalu Kumar",
     description:
-      "Inspect retrieval, follow answer citations to their source, and compare what happens when the evidence changes.",
+      "See which paragraphs an AI read before answering, trace citations back to the original document, and compare answers when sources change.",
     url: "/lab/documents",
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Document investigation | Lalu Kumar",
+    title: "Document Investigation | Lalu Kumar",
     description:
-      "Inspect retrieval, follow answer citations to their source, and compare what happens when the evidence changes.",
+      "See which paragraphs an AI read before answering, trace citations back to the original document, and compare answers when sources change.",
     images: ["/opengraph-image"],
   },
 };
 export default function DocumentsPage() {
+  const appJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Document Investigation Workbench",
+    url: `${profile.url}/lab/documents`,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any",
+    description:
+      "Interactive tool to inspect which document passages an AI retrieves and compare answers when sources change.",
+    author: { "@id": `${profile.url}/#person` },
+  }).replace(/</g, "\\u003c");
   return (
     <>
       <Workbench
@@ -32,22 +44,26 @@ export default function DocumentsPage() {
         recorded={recordedData.run as Run | null}
       />
       <section className="shell section" aria-label="About document investigation">
-        <p className="eyebrow">How this workbench works</p>
-        <h2>Traceable retrieval, no hidden fallback.</h2>
+        <p className="eyebrow">How this works</p>
+        <h2>Every answer shows its exact source.</h2>
         <p>
-          This interactive RAG workbench runs against a prepared document corpus
-          so you can inspect retrieved passages, trace citations back to source
-          offsets, exclude documents, and compare answers side by side.
+          Ask a question against a sample set of documents. You can see every
+          paragraph the AI picked, turn sources on or off, and compare the new
+          answer side by side—no hidden guesswork.
         </p>
         <ul>
-          <li>Fresh retrieval per live run with explicit document-ID filters.</li>
-          <li>No semantic answer cache or hidden resume fallback.</li>
-          <li>Recorded event logs replay locally without extra model calls.</li>
+          <li>Fresh search on every live run using only the documents you select.</li>
+          <li>No hidden answer cache or unrelated fallback text.</li>
+          <li>Saved runs replay instantly without extra AI API calls.</li>
         </ul>
         <Link href="/projects/document-investigation" className="text-link">
           Read the Document Investigation case study ↗
         </Link>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: appJsonLd }}
+      />
     </>
   );
 }

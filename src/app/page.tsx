@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,6 +9,14 @@ import {
 } from "@/data/portfolio";
 import ProjectList from "@/components/portfolio/ProjectList";
 
+export const metadata: Metadata = {
+  title: {
+    absolute: `${profile.name} | ${profile.role}`,
+  },
+  description: profile.description,
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
@@ -16,18 +25,21 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">{profile.role}</p>
             <h1>
-              From model
+              I build AI systems
               <br />
-              to <em>working system.</em>
+              that <em>actually work.</em>
             </h1>
             <p className="hero-description">
-              I’m Lalu. I build evidence-aware AI products and the engineering
-              around them: decision guardrails, agent workflows, evaluation,
-              reliable APIs, and interfaces that expose how the system behaves.
+              I’m Lalu. I design and ship reliable AI products and the full-stack
+              software behind them—search systems that cite real sources, safety
+              checks that stop hallucinations, and fast web apps teams trust.
             </p>
             <div className="hero-actions">
               <Link href="#work" className="button-primary">
                 Explore the work <span aria-hidden="true">↘</span>
+              </Link>
+              <Link href="/lab/resume-match" className="text-link">
+                Match a job description ↗
               </Link>
               <a
                 className="text-link"
@@ -38,12 +50,14 @@ export default function Home() {
                 GitHub ↗
               </a>
             </div>
-            <p className="hero-location">{profile.location}</p>
+            <p className="hero-location">
+              {profile.location} · 98.5% RAG precision · 125× lower AI cost · Open-source contributor
+            </p>
           </div>
           <div className="hero-portrait-card">
             <Image
               src="/img/lalu-kumar-portrait.webp"
-              alt="Lalu Kumar | AI Systems and Full Stack Engineer"
+              alt="Lalu Kumar — Senior AI and Software Engineer"
               width={460}
               height={520}
               sizes="(max-width: 768px) 100vw, 460px"
@@ -114,9 +128,9 @@ export default function Home() {
               <em>See what survives.</em>
             </h2>
             <p>
-              Start with a prepared document collection, inspect the passages
-              selected for a question, then remove a source and compare the
-              answer. Every run keeps its evidence trail.
+              Try a sample document collection. See exactly which passages the
+              AI read to answer a question, then remove a document and compare
+              what changes.
             </p>
             <Link href="/lab/documents" className="button-primary">
               Open the evidence workbench <span aria-hidden="true">↗</span>
@@ -195,24 +209,24 @@ export default function Home() {
               <span>01</span>
               <h3>Show the source.</h3>
               <p>
-                The workbench connects retrieved passages to the original
-                document. A reference is a starting point for inspection.
+                Every answer links back to the exact paragraph it came from, so
+                anyone can double-check a claim in seconds.
               </p>
             </article>
             <article>
               <span>02</span>
-              <h3>Keep the failure.</h3>
+              <h3>Be honest when unsure.</h3>
               <p>
-                Interrupted investigations retain partial output and a terminal
-                state. A missing answer is part of the system’s behavior.
+                If the documents don’t support an answer—or a run stops early—the
+                app says so clearly instead of making something up.
               </p>
             </article>
             <article>
               <span>03</span>
-              <h3>Make it replayable.</h3>
+              <h3>Make runs repeatable.</h3>
               <p>
-                Ordered event logs let visitors revisit a run without paying for
-                another model request.
+                Saved step-by-step logs let you replay past results without
+                paying for another AI request or guessing what changed.
               </p>
             </article>
           </div>

@@ -21,7 +21,7 @@ export default function Footer() {
           <span>
             {profile.name}{" "}
             <span className="footer-role">
-              / AI Systems & Full Stack Engineer
+              / {profile.role}
             </span>
           </span>
           <nav aria-label="Professional links">

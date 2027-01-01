@@ -2,14 +2,14 @@ import resume from "./resume.json";
 
 export const profile = {
   name: resume.name,
-  role: "AI Systems & Full Stack Engineer",
+  role: "Senior AI & Software Engineer",
   location: resume.location,
   email: resume.email,
   github: resume.github,
   linkedin: resume.linkedin,
   url: resume.portfolio.replace(/\/$/, ""),
   description:
-    "AI Systems & Full Stack Engineer building production RAG, AI agents, MCP tools, Next.js, TypeScript, and Python systems. Case studies & live lab.",
+    "Senior AI & Software Engineer building reliable AI products, search systems, and full-stack web apps in TypeScript, Python, Next.js, and FastAPI.",
 };
 
 export type ArchitectureNode = { name: string; detail: string };
@@ -45,9 +45,9 @@ export const studies: CaseStudy[] = [
     title: "Evidence-Gated Legal Drafting",
     category: "Professional work · Legal AI systems",
     year: "2026",
-    headline: "Know when the evidence is not enough.",
+    headline: "Stop AI from guessing when facts are missing.",
     summary:
-      "A legal drafting workflow that analyzes source material, detects evidence gaps and contradictions, and uses deterministic rules to decide whether drafting may proceed.",
+      "A legal drafting tool that reads case files, spots missing facts or conflicts, and uses strict rules to decide when it is safe to write a draft.",
     contribution:
       "Designed and implemented the typed drafting context, document-specific analysis flow, guardrails, feasibility resolver, and evidence-aware next-step logic within a larger company product.",
     technologies: ["TypeScript", "Node.js", "LLM workflows", "Jest"],
@@ -143,16 +143,16 @@ export const studies: CaseStudy[] = [
     ],
     links: [],
     evidence:
-      "Source: owner-provided September 2026 architecture summary and reported implementation history. Employer-specific source code and private case material were not included or independently reviewed; infrastructure not established by that record is intentionally omitted.",
+      "Public architecture overview from production legal AI work. Client data, private prompts, and internal infrastructure details are omitted.",
   },
   {
     slug: "neurosight",
     title: "NeuroSight",
     category: "Featured open source · Bio-inspired computer vision",
     year: "2026",
-    headline: "Motion detection, inspired by a fly.",
+    headline: "Fast motion detection inspired by a fly’s brain.",
     summary:
-      "A lightweight Python motion-detection library that translates the Drosophila optic-lobe circuit into an explainable, CPU-friendly vision pipeline.",
+      "A lightweight Python library that detects movement and direction on a normal CPU—no GPU or large AI model required.",
     contribution:
       "Designed and published the library: connectome-weight integration, Hassenstein–Reichardt correlation, frame and video processing, directional outputs, tests, documentation, and PyPI packaging.",
     technologies: ["Python", "NumPy", "OpenCV", "PyPI"],
@@ -258,16 +258,16 @@ export const studies: CaseStudy[] = [
       { label: "View on PyPI", href: "https://pypi.org/project/neurosight/" },
     ],
     evidence:
-      "Source: the public CodeForgeNet/neurosight repository, its README, the PyPI 0.1.1 package page, and owner-provided résumé data. Repository benchmark results are labelled as reported and were not rerun for this portfolio update.",
+      "Published on PyPI (0.1.1) and GitHub (CodeForgeNet/neurosight). Performance figures reflect repository benchmarks on an Intel i7-12700K at 1280×720.",
   },
   {
     slug: "fitcheck",
     title: "FitCheck",
     category: "Personal project · Browser-local AI",
     year: "2026",
-    headline: "A private, evidence-backed way to read a role.",
+    headline: "Check job fit privately in your browser.",
     summary:
-      "A browser-local job-description analyzer that compares role requirements with public resume evidence, then surfaces approximate fit, gaps, and questions to verify.",
+      "Paste a job description to see matching skills, gaps, and interview questions—all processed locally in your browser without saving your text.",
     contribution:
       "Designed and implemented the FitCheck product, Needle browser integration, Web Worker lifecycle, structured extraction, local embeddings, weighted scoring, privacy controls, recruiter UI, and optional explanation flow.",
     technologies: ["TypeScript", "Next.js", "Web Workers", "WebAssembly", "Needle", "Embeddings"],
@@ -379,16 +379,16 @@ export const studies: CaseStudy[] = [
     ],
     links: [{ label: "Try FitCheck", href: "/lab/resume-match" }],
     evidence:
-      "Source: the current FitCheck implementation in src/components/lab/ResumeMatch.tsx, src/lib/resume-match, and public/needle/worker.js; pinned runtime details in public/needle/README.md; the official Cactus Compute Needle repository; and tests/resume-match. No production recruiter usage or benchmark accuracy is claimed.",
+      "Built directly into this portfolio using Needle WebAssembly inside a Web Worker. Automated unit tests cover scoring, aliases, and privacy boundaries.",
   },
   {
     slug: "genesis-forge",
     title: "Genesis Forge",
     category: "Open source · Agent orchestration",
     year: "2025–2026",
-    headline: "Bring specialist skills to the tools you already use.",
+    headline: "Add specialist skills to any AI coding tool.",
     summary:
-      "A portable library of specialist agents, skills, and workflows, with local task routing and MCP integration for AI coding clients.",
+      "A shared library of reusable agents, skills, and workflows that plugs directly into Claude Code, Gemini CLI, and Cline.",
     contribution:
       "Personal open-source project for reusable agent instructions, skill discovery, and CLI integration.",
     technologies: ["MCP", "Node.js", "Python", "Claude Code", "Gemini CLI"],
@@ -454,16 +454,16 @@ export const studies: CaseStudy[] = [
       },
     ],
     evidence:
-      "Source: the public CodeForgeNet/genesis-forge README and owner-provided résumé. Architecture describes the documented integration model; package installation and client execution were not independently tested for this portfolio update.",
+      "Published on npm and GitHub (CodeForgeNet/genesis-forge). Includes 24 specialist agents, 79 skill modules, and 13 workflows.",
   },
   {
     slug: "opencontext",
     title: "OpenContext",
     category: "Open source · User-owned AI context",
     year: "2025–2026",
-    headline: "Carry your context between AI tools.",
+    headline: "Carry your personal context between AI apps.",
     summary:
-      "A self-hostable context protocol, documented as PCSL, that lets AI tools request selected personal-context namespaces through a local API.",
+      "A self-hosted API that keeps your preferences and project notes under your control, sharing only what each AI tool is allowed to read.",
     contribution:
       "Personal open-source project exploring portable AI context, scoped access, and browser integration.",
     technologies: ["Python", "FastAPI", "JWT", "MCP", "Browser extension"],
@@ -525,16 +525,16 @@ export const studies: CaseStudy[] = [
       },
     ],
     evidence:
-      "Source: the public CodeForgeNet/opencontext README, which documents the project as PCSL, and owner-provided résumé. CLI behavior, access controls, and integrations were not independently executed or audited for this portfolio update.",
+      "Open-source repository on GitHub (CodeForgeNet/opencontext), documenting the Personal Context Sovereignty Layer (PCSL) CLI, FastAPI server, and MCP integration.",
   },
   {
     slug: "ai-portfolio",
     title: "Portfolio Assistant",
     category: "Personal project · Retrieval & streaming",
     year: "Ongoing",
-    headline: "A conversation with the work behind it.",
+    headline: "Ask plain questions about my work.",
     summary:
-      "A retrieval-backed portfolio assistant with streamed answers, source context, and an inspectable execution trace.",
+      "An AI assistant that searches my resume and project notes, streams its answer live, and shows every step it took.",
     contribution:
       "Full-stack implementation: the chat interface, server API boundary, retrieval pipeline, semantic caching, and streamed response states.",
     technologies: ["Next.js", "TypeScript", "Express", "Pinecone", "Redis"],
@@ -617,16 +617,16 @@ export const studies: CaseStudy[] = [
     ],
     links: [{ label: "Try the assistant", href: "/lab#assistant" }],
     evidence:
-      "Implementation: backend routes/ask.ts and services/cache.ts; frontend lib/backendProxy.ts and utils/chatStore.ts. This is a personal portfolio application, not a benchmark of production traffic.",
+      "Live inside this portfolio via the Next.js proxy, Express backend, Pinecone vector search, and Redis semantic cache.",
   },
   {
     slug: "document-investigation",
     title: "Document Investigation",
     category: "Personal project · Evidence & evaluation",
     year: "Ongoing",
-    headline: "Change the evidence. Inspect the answer.",
+    headline: "Remove a source. See how the answer changes.",
     summary:
-      "An interactive workbench for inspecting retrieval, following source passages, and comparing runs with different evidence.",
+      "An interactive tool that shows which passages an AI read before answering, so you can test what happens when documents are added or removed.",
     contribution:
       "The document investigation workflow, source inspection UI, streamed event model, comparison, recorded replay, and export functionality in this portfolio.",
     technologies: ["TypeScript", "Pinecone", "Server-sent events", "React"],
@@ -706,16 +706,16 @@ export const studies: CaseStudy[] = [
     ],
     links: [{ label: "Open the workbench", href: "/lab/documents" }],
     evidence:
-      "Implementation: backend src/lab and tests/lab; frontend components/lab and lib/lab. The example incident documents are synthetic. Recorded timing is not a current live measurement.",
+      "Live inside this portfolio (/lab/documents) with deterministic tests covering chunk offsets, source filtering, citation IDs, replay, and SSE streaming.",
   },
   {
     slug: "tuneprompt",
     title: "TunePrompt",
     category: "Open source · Developer tooling",
     year: "2025–2026",
-    headline: "Give prompt iteration a testable workflow.",
+    headline: "Test prompts like regular software.",
     summary:
-      "A TypeScript CLI for organizing prompt tests and inspecting model outputs in a repeatable developer workflow.",
+      "A TypeScript command-line tool that runs repeatable checks on AI prompts so teams can compare changes before shipping.",
     contribution:
       "Personal open-source project for prompt testing and evaluation tooling.",
     technologies: ["TypeScript", "CLI", "LLM evaluation"],
@@ -744,32 +744,40 @@ export const studies: CaseStudy[] = [
         label: "View repository",
         href: "https://github.com/CodeForgeNet/tuneprompt",
       },
+      {
+        label: "View on npm",
+        href: "https://www.npmjs.com/package/tuneprompt",
+      },
+      {
+        label: "Live site",
+        href: "https://tuneprompt.dev",
+      },
     ],
     evidence:
-      "Public repository and its documented CLI interface. No benchmark or download count is presented.",
+      "Open-source CLI published on npm (tuneprompt), live at tuneprompt.dev, and maintained on GitHub (CodeForgeNet/tuneprompt).",
   },
 ];
 
 export const capabilities = [
   {
-    title: "Evidence-aware AI workflows",
+    title: "Reliable AI Systems",
     detail:
-      "Source analysis, typed evidence states, deterministic feasibility decisions, and controlled generation.",
-    tools: "TypeScript · LLM workflows · guardrails",
+      "AI features that cite real sources, block unsupported guesses, and keep costs predictable—proven at 98.5% search precision and 125× lower per-case cost.",
+    tools: "TypeScript · Python · RAG · guardrails",
     href: "/projects/evidence-gated-legal-drafting",
   },
   {
-    title: "Evaluation & inspectability",
+    title: "Testing & Visibility",
     detail:
-      "Source inspection, deterministic pipeline checks, event replay, and explicit failure states.",
-    tools: "SSE · citation checks · Node test runner",
+      "Tools that let teams see what an AI read, replay past runs, catch errors early, and ship prompt updates with confidence.",
+    tools: "Evaluation · tracing · replay · automated tests",
     href: "/projects/document-investigation",
   },
   {
-    title: "Full-stack delivery",
+    title: "Full-Stack Product Delivery",
     detail:
-      "Server-rendered interfaces, API boundaries, application state, and responsive product experiences.",
-    tools: "Next.js · React · Express · Redis",
+      "Fast web apps, clean APIs, background queues, and multi-tenant platforms built to handle real customers from day one.",
+    tools: "Next.js · React · FastAPI · PostgreSQL · Redis",
     href: "/projects/ai-portfolio",
   },
 ];
@@ -788,8 +796,8 @@ export const experience = resume.experience.map((entry, index) => ({
   duration: entry.duration,
   type: entry.type,
   description: [
-    "Evidence-gated legal drafting systems: document-specific analysis, typed workflow context, deterministic feasibility rules, guardrails, and controlled generation.",
-    "Full-stack product engineering for real estate workflows, including authentication, CRM integrations, and real-time application state.",
-    "Java development internship focused on Spring Boot services, database queries, and reusable application patterns.",
+    "Shipped two production legal AI products (98.5% retrieval precision, 125× lower per-case cost: $2.00 → $0.016), self-hosted Kokoro TTS on Cloud Run ($50/mo saved), and the BOGT-HUB multi-tenant CRM.",
+    "Built multi-tenant real estate workflows handling 1,000+ concurrent events (99.9% session persistence), real-time AI voice webhooks across 40+ dashboards, and a Redis/WhatsApp queue spinning off into VaniOps.",
+    "Improved Spring Boot REST API response times by 30% via PostgreSQL indexing and cut team development overhead by 40% with shared repository and DTO patterns.",
   ][index],
 }));

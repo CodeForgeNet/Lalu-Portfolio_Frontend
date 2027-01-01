@@ -4,6 +4,8 @@ import { getPublishedBlogPosts } from "@/lib/backendProxy";
 
 export const dynamic = "force-dynamic";
 
+const SITE_UPDATED = new Date("2027-01-01");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     "",
@@ -15,7 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/lab/reliability",
     "/lab/resume-match",
     ...studies.map((study) => `/projects/${study.slug}`),
-  ].map((path) => ({ url: `${profile.url}${path}` }));
+  ].map((path) => ({
+    url: `${profile.url}${path}`,
+    lastModified: SITE_UPDATED,
+  }));
 
   // ponytail: fail-soft so builds succeed when backend/Redis is offline
   const blogEntries: MetadataRoute.Sitemap = await getPublishedBlogPosts()

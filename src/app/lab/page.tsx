@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Assistant from "@/components/portfolio/Assistant";
 export const metadata: Metadata = {
-  title: "The lab",
+  title: "Interactive AI Lab",
   description:
-    "Explore the portfolio assistant and document investigation workbench. Inspect retrieval, evidence, streaming, and replay.",
+    "Try live AI demos: inspect how answers cite documents, test failure guardrails, match a job description privately in your browser, or ask the portfolio assistant.",
   alternates: { canonical: "/lab" },
   openGraph: {
-    title: "The lab | Lalu Kumar",
+    title: "Interactive AI Lab | Lalu Kumar",
     description:
-      "Explore the portfolio assistant and document investigation workbench. Inspect retrieval, evidence, streaming, and replay.",
+      "Try live AI demos: inspect how answers cite documents, test failure guardrails, match a job description privately in your browser, or ask the portfolio assistant.",
     url: "/lab",
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The lab | Lalu Kumar",
+    title: "Interactive AI Lab | Lalu Kumar",
     description:
-      "Explore the portfolio assistant and document investigation workbench. Inspect retrieval, evidence, streaming, and replay.",
+      "Try live AI demos: inspect how answers cite documents, test failure guardrails, match a job description privately in your browser, or ask the portfolio assistant.",
     images: ["/opengraph-image"],
   },
 };
@@ -32,8 +32,9 @@ export default function LabPage() {
           <em>Inspect what happens.</em>
         </h1>
         <p>
-          Two ways to explore the engineering: ask about my work, or follow a
-          document investigation from evidence to answer.
+          Don’t just read about AI—test it. Ask questions about my work, watch
+          how answers pull facts from documents, or check job fit privately in
+          your browser.
         </p>
       </header>
       <section className="lab-feature lab-page-feature" aria-labelledby="evidence-feature-title">
@@ -45,9 +46,8 @@ export default function LabPage() {
             <em>See what survives.</em>
           </h2>
           <p>
-            Start with a prepared document collection, inspect the passages
-            selected for a question, then remove a source and compare the
-            answer. Every run keeps its evidence trail.
+            Start with a sample set of documents, see which paragraphs the AI
+            picked for a question, then hide a source and watch the answer update.
           </p>
           <div className="hero-actions">
             <Link className="button-primary" href="/lab/documents">
@@ -75,7 +75,7 @@ export default function LabPage() {
         <div>
           <p className="eyebrow">02 / Browser-local recruiter utility</p>
           <h2 id="resume-match-title">Paste a role.<br /><em>See the evidence.</em></h2>
-          <p>Compare a job description with my public engineering experience locally. JD text stays in the browser and disappears when you leave.</p>
+          <p>Paste any job description to compare it against my public experience. Your text stays in your browser and is cleared when you leave.</p>
           <Link className="button-primary" href="/lab/resume-match">Open the resume match analyzer <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="evidence-graphic" aria-label="Resume match flow">
@@ -94,9 +94,8 @@ export default function LabPage() {
             <p className="eyebrow">03 / Portfolio assistant</p>
             <h2>Ask about the work</h2>
             <p>
-              Ask a question and inspect the retrieved context and execution
-              trace. This is the conversational surface; the workbench above
-              is where evidence can be changed deliberately.
+              Ask a plain question about my projects or experience and watch the
+              steps it takes to answer.
             </p>
             <Link className="text-link" href="#assistant">
               Try the assistant ↓

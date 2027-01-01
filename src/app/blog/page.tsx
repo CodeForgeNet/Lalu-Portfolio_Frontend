@@ -74,12 +74,13 @@ export default async function BlogIndexPage({ searchParams }: Props) {
 
   const collectionJsonLd = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
+    "@type": "Blog",
     name: page > 1 ? `Blog - Page ${page}` : "Blog",
     url: `${profile.url}${pageHref(page)}`,
     description:
-      "Articles and technical notes on applied AI systems, RAG, LLM reliability, and software engineering.",
+      "Clear, practical articles on building reliable AI systems, search (RAG), testing, and full-stack software.",
     isPartOf: { "@id": `${profile.url}/#website` },
+    author: { "@id": `${profile.url}/#person` },
   }).replace(/</g, "\\u003c");
 
   return (
@@ -92,8 +93,9 @@ export default async function BlogIndexPage({ searchParams }: Props) {
           <em>articles.</em>
         </h1>
         <p>
-          Notes on applied AI systems, retrieval, evaluation, and shipping
-          production software.
+          Practical writing on AI systems, search (RAG), software reliability,
+          and shipping real products—written clearly for engineers and non-technical
+          readers alike.
         </p>
       </header>
 
