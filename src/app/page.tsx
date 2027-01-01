@@ -57,7 +57,7 @@ export default function Home() {
           <div className="hero-portrait-card">
             <Image
               src="/img/lalu-kumar-portrait.webp"
-              alt="Lalu Kumar — Senior AI and Software Engineer"
+              alt="Lalu Kumar — AI and Software Engineer"
               width={460}
               height={520}
               sizes="(max-width: 768px) 100vw, 460px"

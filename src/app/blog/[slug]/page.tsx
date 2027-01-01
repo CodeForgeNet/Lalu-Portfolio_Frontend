@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { ShareBar } from "@/components/ShareBar";
 import { profile } from "@/data/portfolio";
 import { getBlogPostBySlug } from "@/lib/backendProxy";
 import { safeCoverImageUrl, siteBaseUrl } from "@/lib/webhookAuth";
@@ -177,7 +178,8 @@ export default async function BlogPostPage({ params }: Props) {
           >
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.bodyMarkdown}</ReactMarkdown>
           </article>
-          <aside className="evidence-note mt-12">
+          <ShareBar url={canonicalUrl} title={post.title} />
+          <aside className="evidence-note mt-10">
             <p className="eyebrow">Written by {profile.name} · {profile.role}</p>
             <p>
               I build reliable AI products, search (RAG) pipelines, and full-stack

@@ -2,14 +2,14 @@ import resume from "./resume.json";
 
 export const profile = {
   name: resume.name,
-  role: "Senior AI & Software Engineer",
+  role: "AI & Software Engineer",
   location: resume.location,
   email: resume.email,
   github: resume.github,
   linkedin: resume.linkedin,
   url: resume.portfolio.replace(/\/$/, ""),
   description:
-    "Senior AI & Software Engineer building reliable AI products, search systems, and full-stack web apps in TypeScript, Python, Next.js, and FastAPI.",
+    "AI & Software Engineer building reliable AI products, search systems, and full-stack web apps in TypeScript, Python, Next.js, and FastAPI.",
 };
 
 export type ArchitectureNode = { name: string; detail: string };

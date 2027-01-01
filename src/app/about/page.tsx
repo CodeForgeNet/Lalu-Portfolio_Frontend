@@ -6,12 +6,12 @@ import CopyEmailButton from "@/components/portfolio/CopyEmailButton";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Experience, certifications, and background of Lalu Kumar, Senior AI & Software Engineer building reliable AI products and full-stack web apps.",
+    "Experience, certifications, and background of Lalu Kumar, AI & Software Engineer building reliable AI products and full-stack web apps.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About | Lalu Kumar",
     description:
-      "Experience, certifications, and background of Lalu Kumar, Senior AI & Software Engineer building reliable AI products and full-stack web apps.",
+      "Experience, certifications, and background of Lalu Kumar, AI & Software Engineer building reliable AI products and full-stack web apps.",
     url: "/about",
     images: ["/opengraph-image"],
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About | Lalu Kumar",
     description:
-      "Experience, certifications, and background of Lalu Kumar, Senior AI & Software Engineer building reliable AI products and full-stack web apps.",
+      "Experience, certifications, and background of Lalu Kumar, AI & Software Engineer building reliable AI products and full-stack web apps.",
     images: ["/opengraph-image"],
   },
 };
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <em>Responsible for the system.</em>
         </h1>
         <p>
-          I’m Lalu Kumar, a Senior AI &amp; Software Engineer. I turn complex AI
+          I’m Lalu Kumar, an AI &amp; Software Engineer. I turn complex AI
           models into dependable products, from legal document systems and voice
           workflows to open-source tools and clean, everyday interfaces.
         </p>

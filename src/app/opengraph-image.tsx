@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 export const alt =
-  "Lalu Kumar — Senior AI & Software Engineer. Practical AI that shows its work.";
+  "Lalu Kumar — AI & Software Engineer. Practical AI that shows its work.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
@@ -39,7 +39,7 @@ export default function Image() {
         <span style={{ color: "#495940" }}>to working system.</span>
       </div>
       <div style={{ fontSize: 25, color: "#707070" }}>
-        Senior AI & Software Engineer · TypeScript · Python · Next.js
+        AI & Software Engineer · TypeScript · Python · Next.js
       </div>
     </div>,
     size,
