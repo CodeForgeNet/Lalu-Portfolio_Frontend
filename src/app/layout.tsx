@@ -18,21 +18,22 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name} | ${profile.role}`,
+    default: `${profile.name} — AI Systems, RAG & Full Stack Engineer`,
     template: `%s | ${profile.name}`,
   },
   description: profile.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: "Lalu Kumar — Applied AI Systems Lab",
-    title: `${profile.name} | ${profile.role}`,
+    title: `${profile.name} — AI Systems, RAG & Full Stack Engineer`,
     description: profile.description,
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} | ${profile.role}`,
+    title: `${profile.name} — AI Systems, RAG & Full Stack Engineer`,
     description: profile.description,
     images: ["/opengraph-image"],
   },
@@ -42,13 +43,47 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const person = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.role,
-    url: profile.url,
-    sameAs: [profile.github, profile.linkedin],
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${profile.url}/#person`,
+        name: profile.name,
+        jobTitle: profile.role,
+        description: profile.description,
+        url: profile.url,
+        image: `${profile.url}/img/lalu-kumar-portrait.webp`,
+        homeLocation: {
+          "@type": "Place",
+          name: profile.location,
+        },
+        knowsAbout: [
+          "AI Systems",
+          "Retrieval-Augmented Generation",
+          "Multi-Agent Systems",
+          "TypeScript",
+          "Python",
+          "Next.js",
+          "FastAPI",
+          "Model Context Protocol",
+          "Full Stack Engineering",
+        ],
+        sameAs: [
+          profile.github,
+          profile.linkedin,
+          "https://pypi.org/project/neurosight/",
+          "https://www.npmjs.com/package/genesis-forge",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${profile.url}/#website`,
+        name: profile.name,
+        url: profile.url,
+        publisher: { "@id": `${profile.url}/#person` },
+      },
+    ],
   };
   return (
     <html lang="en" suppressHydrationWarning>
@@ -81,7 +116,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
       </body>

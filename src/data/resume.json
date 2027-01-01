@@ -8,7 +8,7 @@
   "phone": "+91 8789485074",
   "github": "https://github.com/CodeForgeNet",
   "linkedin": "https://www.linkedin.com/in/lalu-kumar/",
-  "portfolio": "https://lalu-portfolio.vercel.app/",
+  "portfolio": "https://lalukumar.com/",
   "summary": "Full Stack and AI Engineer (TypeScript, Python, Next.js, FastAPI, PostgreSQL) shipping production agentic AI systems and SaaS for legal and real-estate workflows. Built hybrid Retrieval-Augmented Generation (RAG) at 98.5% precision, cut per-case LLM cost 125x, and published NeuroSight (PyPI), TunePrompt, and Genesis Forge (npm).",
   "personal_details": {
     "hobbies": [
@@ -193,7 +193,7 @@
       "architecture": ["Voice Input", "Gemini Embeddings", "Pinecone Retrieval", "Gemini LLM", "Text-to-Speech", "3D Lip Sync"],
       "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "React Three Fiber", "Zustand", "Node.js", "Express", "Google Gemini API", "Pinecone", "Redis", "AWS Lambda"],
       "links": {
-        "live": "https://lalu-portfolio.vercel.app/",
+        "live": "https://lalukumar.com/",
         "code": "https://github.com/CodeForgeNet/lalu-portfolio"
       }
     },

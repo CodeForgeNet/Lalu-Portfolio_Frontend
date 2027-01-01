@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   description:
     "Explore the portfolio assistant and document investigation workbench. Inspect retrieval, evidence, streaming, and replay.",
   alternates: { canonical: "/lab" },
+  openGraph: {
+    title: "The lab | Lalu Kumar",
+    description:
+      "Explore the portfolio assistant and document investigation workbench. Inspect retrieval, evidence, streaming, and replay.",
+    url: "/lab",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The lab | Lalu Kumar",
+    description:
+      "Explore the portfolio assistant and document investigation workbench. Inspect retrieval, evidence, streaming, and replay.",
+    images: ["/opengraph-image"],
+  },
 };
 export default function LabPage() {
   return (

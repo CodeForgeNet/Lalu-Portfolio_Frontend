@@ -9,7 +9,7 @@ export const profile = {
   linkedin: resume.linkedin,
   url: resume.portfolio.replace(/\/$/, ""),
   description:
-    "Lalu Kumar builds AI applications, retrieval workflows, and full-stack products. Explore the systems, decisions, and implementation behind the work.",
+    "Lalu Kumar is an AI Systems & Full Stack Engineer (TypeScript, Python, Next.js, RAG, MCP, AI agents) in India. Explore production case studies and lab tools.",
 };
 
 export type ArchitectureNode = { name: string; detail: string };

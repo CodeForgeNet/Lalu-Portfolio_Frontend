@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { Corpus } from "@/lib/lab/types";
 import type { ReliabilityScenario } from "@/lib/reliability";
+import type { BlogPost } from "@/lib/webhookAuth";
 
 const MAX_BODY_BYTES = 12_000;
 
@@ -26,15 +27,15 @@ function sameOrigin(request: Request): boolean {
 
 async function backendFetch(path: string, init: RequestInit = {}, ip = "server-render"): Promise<Response> {
   const { base, secret } = config();
+  const headers = new Headers(init.headers);
+  headers.set("x-api-key", secret);
+  headers.set("x-request-id", randomUUID());
+  headers.set("x-client-ip", ip);
+  if (init.body && !headers.has("content-type")) headers.set("content-type", "application/json");
   return fetch(`${base}${path}`, {
     ...init,
     cache: "no-store",
-    headers: {
-      "x-api-key": secret,
-      "x-request-id": randomUUID(),
-      "x-client-ip": ip,
-      ...(init.body ? { "content-type": "application/json" } : {}),
-    },
+    headers,
   });
 }
 
@@ -77,4 +78,23 @@ export async function getReliabilityScenarios(): Promise<ReliabilityScenario[]> 
   const value = await response.json() as { scenarios?: ReliabilityScenario[] };
   if (!value || !Array.isArray(value.scenarios)) throw new Error("The backend returned an invalid reliability catalog.");
   return value.scenarios;
+}
+
+export async function blogBackendRequest(path: string, init: RequestInit = {}): Promise<Response> {
+  return backendFetch(path, { signal: AbortSignal.timeout(10000), ...init }, "webhook");
+}
+
+export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
+  const response = await backendFetch("/api/posts", { signal: AbortSignal.timeout(5000) });
+  if (!response.ok) throw new Error("Blog posts are unavailable.");
+  const value = (await response.json()) as { posts?: BlogPost[] };
+  return Array.isArray(value.posts) ? value.posts : [];
+}
+
+export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  const response = await backendFetch(`/api/posts/by-slug/${encodeURIComponent(slug)}`, { signal: AbortSignal.timeout(5000) });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Blog post is unavailable.");
+  const value = (await response.json()) as { post?: BlogPost };
+  return value.post ?? null;
 }

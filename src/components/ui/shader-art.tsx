@@ -309,22 +309,49 @@ export function ShaderArt({
   const accent = colors?.accent ?? "var(--primary)";
   const ink = colors?.ink ?? "var(--foreground)";
 
+  const liveRef = useRef<Live>({ accent, base, ink, intensity, interactive, paused, scale, speed });
+
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl", { antialias: false, depth: false });
-    const env = canvas && gl ? { canvas, gl, lost: setFallback } : null;
-    const scene = gl ? buildScene(gl) : null;
-    const field = env && new Field(env, scene);
-    fieldRef.current = field;
-    if (!scene) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       queueMicrotask(() => setFallback(true));
+      return;
     }
-    return () => field?.dispose();
+    let field: Field | null = null;
+    let cancelled = false;
+    const init = () => {
+      if (cancelled) return;
+      const canvas = canvasRef.current;
+      const gl = canvas?.getContext("webgl", { antialias: false, depth: false });
+      const env = canvas && gl ? { canvas, gl, lost: setFallback } : null;
+      const scene = gl ? buildScene(gl) : null;
+      field = env ? new Field(env, scene) : null;
+      fieldRef.current = field;
+      if (!scene) {
+        setFallback(true);
+        return;
+      }
+      field?.update(liveRef.current);
+    };
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const handle = hasIdle
+      ? window.requestIdleCallback(init, { timeout: 600 })
+      : window.setTimeout(init, 150);
+    return () => {
+      cancelled = true;
+      if (hasIdle && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(handle);
+      } else {
+        window.clearTimeout(handle);
+      }
+      field?.dispose();
+      fieldRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
-    const live = { accent, base, ink, intensity, interactive, paused };
-    fieldRef.current?.update({ ...live, scale, speed });
+    const live = { accent, base, ink, intensity, interactive, paused, scale, speed };
+    liveRef.current = live;
+    fieldRef.current?.update(live);
   }, [accent, base, ink, intensity, interactive, paused, scale, speed]);
 
   const cssGlow = `radial-gradient(120% 90% at 20% 0%, color-mix(in oklab, ${accent} 30%, transparent), transparent 70%)`;

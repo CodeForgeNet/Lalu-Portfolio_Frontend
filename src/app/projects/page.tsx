@@ -5,6 +5,20 @@ export const metadata: Metadata = {
   description:
     "Case studies in evidence-gated legal drafting, bio-inspired computer vision, agent systems, retrieval, and evaluation. Explore the implementation and its trade-offs.",
   alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Engineering work | Lalu Kumar",
+    description:
+      "Case studies in evidence-gated legal drafting, bio-inspired computer vision, agent systems, retrieval, and evaluation.",
+    url: "/projects",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engineering work | Lalu Kumar",
+    description:
+      "Case studies in evidence-gated legal drafting, bio-inspired computer vision, agent systems, retrieval, and evaluation.",
+    images: ["/opengraph-image"],
+  },
 };
 export default function ProjectsPage() {
   return (

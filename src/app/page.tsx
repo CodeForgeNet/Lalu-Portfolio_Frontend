@@ -42,10 +42,11 @@ export default function Home() {
           </div>
           <div className="hero-portrait-card">
             <Image
-              src="/img/Stylised Cutout Portrait of a Bearded Man.png"
-              alt="Portrait of Lalu Kumar"
+              src="/img/lalu-kumar-portrait.webp"
+              alt="Lalu Kumar — AI Systems and Full Stack Engineer"
               width={460}
               height={520}
+              sizes="(max-width: 768px) 100vw, 460px"
               priority
               className="hero-portrait-img"
             />

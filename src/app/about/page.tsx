@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   description:
     "Lalu Kumar — AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About | Lalu Kumar",
+    description:
+      "Lalu Kumar — AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+    url: "/about",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Lalu Kumar",
+    description:
+      "Lalu Kumar — AI Systems & Full Stack Engineer. Professional experience, engineering capabilities, and background.",
+    images: ["/opengraph-image"],
+  },
 };
 export default function AboutPage() {
   return (

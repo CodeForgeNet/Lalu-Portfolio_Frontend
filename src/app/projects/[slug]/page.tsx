@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { studies } from "@/data/portfolio";
+import { profile, studies } from "@/data/portfolio";
 import Architecture from "@/components/portfolio/Architecture";
 import CaseToc from "@/components/portfolio/CaseToc";
 
@@ -28,6 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/projects/${slug}`,
       images: ["/opengraph-image"],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${study.title} | Lalu Kumar`,
+      description: study.summary,
+      images: ["/opengraph-image"],
+    },
   };
 }
 export default async function ProjectPage({ params }: Props) {
@@ -36,6 +42,34 @@ export default async function ProjectPage({ params }: Props) {
   const study = studies[index];
   if (!study) notFound();
   const nextStudy = studies[(index + 1) % studies.length];
+  const studyUrl = `${profile.url}/projects/${study.slug}`;
+  const studyJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: study.title,
+        description: study.summary,
+        url: studyUrl,
+        mainEntityOfPage: studyUrl,
+        keywords: study.technologies.join(", "),
+        author: {
+          "@type": "Person",
+          "@id": `${profile.url}/#person`,
+          name: profile.name,
+          url: profile.url,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: profile.url },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${profile.url}/projects` },
+          { "@type": "ListItem", position: 3, name: study.title, item: studyUrl },
+        ],
+      },
+    ],
+  }).replace(/</g, "\\u003c");
   return (
     <main className="shell page-body" id="main-content" tabIndex={-1}>
       <header className="page-intro">
@@ -146,6 +180,10 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </div>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: studyJsonLd }}
+      />
     </main>
   );
 }
