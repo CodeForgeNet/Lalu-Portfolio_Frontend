@@ -21,6 +21,20 @@ function safeFaqJsonLd(raw?: string): string | null {
   }
 }
 
+const CLOUDINARY_UPLOAD = "/image/upload/";
+
+function cloudinaryImageVariants(url: string): string[] {
+  const idx = url.indexOf(CLOUDINARY_UPLOAD);
+  if (idx === -1) return [url];
+  const base = url.slice(0, idx + CLOUDINARY_UPLOAD.length);
+  const rest = url.slice(idx + CLOUDINARY_UPLOAD.length);
+  return [
+    `${base}c_fill,ar_16:9,w_1200,h_675,f_auto,q_auto/${rest}`,
+    `${base}c_fill,ar_4:3,w_1200,h_900,f_auto,q_auto/${rest}`,
+    `${base}c_fill,ar_1:1,w_1200,h_1200,f_auto,q_auto/${rest}`,
+  ];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug).catch(() => null);
@@ -40,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    robots: { index: true, follow: true, "max-image-preview": "large" },
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
@@ -81,7 +96,7 @@ export default async function BlogPostPage({ params }: Props) {
         mainEntityOfPage: canonicalUrl,
         datePublished: post.createdAt,
         dateModified: post.updatedAt,
-        ...(cover ? { image: cover } : {}),
+        ...(cover ? { image: cloudinaryImageVariants(cover) } : {}),
         author: {
           "@type": "Person",
           "@id": `${profile.url}/#person`,
@@ -134,8 +149,9 @@ export default async function BlogPostPage({ params }: Props) {
             src={cover}
             alt={post.title}
             width={1200}
-            height={630}
+            height={675}
             priority
+            fetchPriority="high"
             className="rounded-lg object-cover w-full max-w-3xl h-auto mt-6"
             sizes="(max-width: 768px) 100vw, 768px"
           />
