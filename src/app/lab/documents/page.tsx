@@ -49,7 +49,7 @@ export default function DocumentsPage() {
         <p>
           Ask a question against a sample set of documents. You can see every
           paragraph the AI picked, turn sources on or off, and compare the new
-          answer side by side—no hidden guesswork.
+          answer side by side, with no hidden guesswork.
         </p>
         <ul>
           <li>Fresh search on every live run using only the documents you select.</li>

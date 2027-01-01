@@ -94,7 +94,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
         </h1>
         <p>
           Practical writing on AI systems, search (RAG), software reliability,
-          and shipping real products—written clearly for engineers and non-technical
+          and shipping real products, written clearly for engineers and non-technical
           readers alike.
         </p>
       </header>

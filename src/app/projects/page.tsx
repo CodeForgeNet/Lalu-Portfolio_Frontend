@@ -4,7 +4,7 @@ import { profile, studies } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "Work & Case Studies",
   description:
-    "Case studies in practical AI, legal drafting safety, computer vision, developer tools, and full-stack software—explained in plain language with technical depth.",
+    "Case studies in practical AI, legal drafting safety, computer vision, developer tools, and full-stack software, explained in plain language with technical depth.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Work & Case Studies | Lalu Kumar",
@@ -48,7 +48,7 @@ export default function ProjectsPage() {
           <em>The decisions behind them.</em>
         </h1>
         <p>
-          Real products, open-source libraries, and experiments—each starting
+          Real products, open-source libraries, and experiments, each starting
           with the plain-English problem before diving into architecture and
           trade-offs.
         </p>

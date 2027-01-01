@@ -32,7 +32,7 @@ export default function LabPage() {
           <em>Inspect what happens.</em>
         </h1>
         <p>
-          Don’t just read about AI—test it. Ask questions about my work, watch
+          Don’t just read about AI. Test it. Ask questions about my work, watch
           how answers pull facts from documents, or check job fit privately in
           your browser.
         </p>

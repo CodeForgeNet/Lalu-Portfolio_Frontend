@@ -7,12 +7,12 @@ import { fallbackScenarios } from "@/lib/reliability";
 export const metadata: Metadata = {
   title: "AI Reliability Lab",
   description:
-    "Test real AI failure cases—missing facts, conflicting sources, and weak citations—and see how simple rules block bad answers.",
+    "Test real AI failure cases (missing facts, conflicting sources, and weak citations) and see how simple rules block bad answers.",
   alternates: { canonical: "/lab/reliability" },
   openGraph: {
     title: "AI Reliability Lab | Lalu Kumar",
     description:
-      "Test real AI failure cases—missing facts, conflicting sources, and weak citations—and see how simple rules block bad answers.",
+      "Test real AI failure cases (missing facts, conflicting sources, and weak citations) and see how simple rules block bad answers.",
     url: "/lab/reliability",
     images: ["/opengraph-image"],
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Reliability Lab | Lalu Kumar",
     description:
-      "Test real AI failure cases—missing facts, conflicting sources, and weak citations—and see how simple rules block bad answers.",
+      "Test real AI failure cases (missing facts, conflicting sources, and weak citations) and see how simple rules block bad answers.",
     images: ["/opengraph-image"],
   },
 };
@@ -45,7 +45,7 @@ export default function ReliabilityPage() {
         <h2>Catch AI mistakes before users see them.</h2>
         <p>
           Walk through real examples where an AI lacks facts, reads conflicting
-          documents, or gives weak citations—and see how clear pass/fail rules
+          documents, or gives weak citations, and see how clear pass/fail rules
           stop unsupported answers from going out.
         </p>
         <ul>

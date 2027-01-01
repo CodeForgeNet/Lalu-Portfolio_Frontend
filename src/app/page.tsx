@@ -23,7 +23,7 @@ export default function Home() {
       <div className="shell">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">{profile.role}</p>
+            <p className="eyebrow">AI &amp; Software Engineer</p>
             <h1>
               I build AI systems
               <br />
@@ -31,7 +31,7 @@ export default function Home() {
             </h1>
             <p className="hero-description">
               I’m Lalu. I design and ship reliable AI products and the full-stack
-              software behind them—search systems that cite real sources, safety
+              software behind them: search systems that cite real sources, safety
               checks that stop hallucinations, and fast web apps teams trust.
             </p>
             <div className="hero-actions">
@@ -217,7 +217,7 @@ export default function Home() {
               <span>02</span>
               <h3>Be honest when unsure.</h3>
               <p>
-                If the documents don’t support an answer—or a run stops early—the
+                If the documents don’t support an answer (or a run stops early), the
                 app says so clearly instead of making something up.
               </p>
             </article>

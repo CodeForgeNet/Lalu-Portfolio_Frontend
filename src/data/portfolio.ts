@@ -75,7 +75,7 @@ export const studies: CaseStudy[] = [
         {
           name: "Feasibility resolver",
           detail:
-            "Application rules—not free-form model output—select READY, PARTIAL_MISMATCH, INCOMPATIBLE, or AMBIGUOUS and return only the actions permitted for that evidence state.",
+            "Application rules, not free-form model output, select READY, PARTIAL_MISMATCH, INCOMPATIBLE, or AMBIGUOUS and return only the actions permitted for that evidence state.",
         },
         {
           name: "Controlled draft",
@@ -109,7 +109,7 @@ export const studies: CaseStudy[] = [
       },
       {
         title: "Scope",
-        body: "This case study presents a sanitized architecture from professional work. It excludes employer-specific prompts, customer data, deployment details, and unconfirmed infrastructure. It describes evidence-control and workflow design—not legal advice or a claim that language models can independently determine legal sufficiency.",
+        body: "This case study presents a sanitized architecture from professional work. It excludes employer-specific prompts, customer data, deployment details, and unconfirmed infrastructure. It describes evidence-control and workflow design, not legal advice or a claim that language models can independently determine legal sufficiency.",
       },
     ],
     decisions: [
@@ -152,7 +152,7 @@ export const studies: CaseStudy[] = [
     year: "2026",
     headline: "Fast motion detection inspired by a fly’s brain.",
     summary:
-      "A lightweight Python library that detects movement and direction on a normal CPU—no GPU or large AI model required.",
+      "A lightweight Python library that detects movement and direction on a normal CPU, with no GPU or large AI model required.",
     contribution:
       "Designed and published the library: connectome-weight integration, Hassenstein–Reichardt correlation, frame and video processing, directional outputs, tests, documentation, and PyPI packaging.",
     technologies: ["Python", "NumPy", "OpenCV", "PyPI"],
@@ -267,7 +267,7 @@ export const studies: CaseStudy[] = [
     year: "2026",
     headline: "Check job fit privately in your browser.",
     summary:
-      "Paste a job description to see matching skills, gaps, and interview questions—all processed locally in your browser without saving your text.",
+      "Paste a job description to see matching skills, gaps, and interview questions, all processed locally in your browser without saving your text.",
     contribution:
       "Designed and implemented the FitCheck product, Needle browser integration, Web Worker lifecycle, structured extraction, local embeddings, weighted scoring, privacy controls, recruiter UI, and optional explanation flow.",
     technologies: ["TypeScript", "Next.js", "Web Workers", "WebAssembly", "Needle", "Embeddings"],
@@ -762,7 +762,7 @@ export const capabilities = [
   {
     title: "Reliable AI Systems",
     detail:
-      "AI features that cite real sources, block unsupported guesses, and keep costs predictable—proven at 98.5% search precision and 125× lower per-case cost.",
+      "AI features that cite real sources, block unsupported guesses, and keep costs predictable, proven at 98.5% search precision and 125× lower per-case cost.",
     tools: "TypeScript · Python · RAG · guardrails",
     href: "/projects/evidence-gated-legal-drafting",
   },
